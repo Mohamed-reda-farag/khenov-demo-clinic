@@ -1,7 +1,7 @@
 export const DEMO_PREFIX = 'khenov-demo';
 export const APP_ID = 'clinic';
 /** Bump to force every visitor's local data to be re-seeded. */
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 
 /**
  * `?demo=` takes one or more switches separated by commas:

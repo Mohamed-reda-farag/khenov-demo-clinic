@@ -1,4 +1,5 @@
 import type { Patient } from '@/data/types';
+import { DEMO_PHONE_PREFIX } from '@/lib/phone';
 
 /** [Arabic name, English name, age]. The first six are children (pediatrics). */
 const RAW: Array<[string, string, number]> = [
@@ -39,7 +40,7 @@ export const KIDS_COUNT = 6;
 export const patients: Patient[] = RAW.map(([ar, en, age], index) => ({
   id: `pt-${String(index + 1).padStart(3, '0')}`,
   name: { ar, en },
-  // Fictional numbers (0100 555 xxxx style): never real subscribers.
-  phone: `0100555${String(101 + index * 13).padStart(4, '0')}`,
+  // Numbers that nobody can have, see lib/phone.ts.
+  phone: `${DEMO_PHONE_PREFIX}${String(101 + index * 13).padStart(4, '0')}`,
   age,
 }));

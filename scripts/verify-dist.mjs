@@ -71,7 +71,12 @@ for (const file of textFiles) {
   }
 }
 
-// 5. No source maps, and nothing unexpectedly large for a free static host.
+// 5. The portfolio pictures (public/media, not in git) are not a part of the app, and the old ones show old phone numbers.
+if (files.some((f) => f.startsWith('media/'))) {
+  fail('media/ is in the build: move the folder public/media out of the project and build again');
+}
+
+// 6. No source maps, and nothing unexpectedly large for a free static host.
 for (const file of files) {
   if (file.endsWith('.map')) fail(`source map in the build: ${file}`);
   if (statSync(join(dir, file)).size > 5 * 1024 * 1024) fail(`file larger than 5 MB: ${file}`);
@@ -85,5 +90,5 @@ if (errors.length > 0) {
 const total = files.reduce((sum, f) => sum + statSync(join(dir, f)).size, 0);
 console.log(
   `verify-dist OK: ${dir} (${files.length} files, ${(total / 1024).toFixed(0)} KB; ` +
-    'relative paths, noindex, no dev URLs, no debug tools)',
+    'relative paths, noindex, no dev URLs, no debug tools, no portfolio pictures)',
 );

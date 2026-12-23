@@ -65,6 +65,8 @@
   - Portfolio Pack in `docs/portfolio/` (cover, 6 screenshots, 30 s video script, summary AR/EN, `card.json`). `check:docs` also validates `card.json`. Media files (`docs/portfolio/media/`) are not committed.
   - Not done in the sandbox: the NSIS installer step (needs wine on Linux); it runs natively on Windows. The portable build (102 MB) and the unpacked app were built; the installer payload measured 73 MB.
 
+- **Phone numbers, 1.0.1** (2026-12-23): the 30 patient numbers and the numbers in the tests use `0140000xxxx`. Mobile code 014 is not in use: Egypt closed it in the change to 11 digits (NTRA notice of 14 September 2011 in the ITU documents), and the plan has only 010, 011, 012 and 015 for mobiles. The form still asks visitors for a real Egyptian mobile number and accepts the demo numbers too (`src/lib/phone.ts`). Seed is version 5, so stored demo data is re-seeded once. `verify-dist` refuses a build that holds `public/media` (local pictures with old numbers). `wrangler.jsonc` describes the live Worker and keeps its workers.dev address off. Older versions stay in the git history (accepted by the owner).
+
 ## Next
 
 - After M4b approval: tag v1.0.0, deploy the three demos together (hosting account not created yet), swap the placeholder icon for the KHENOV mark, produce the real screenshots and video.

@@ -2,7 +2,7 @@
 
 A **fictional clinic management demo** built by KHENOV as a portfolio piece: a desktop app (Electron) that also runs in the browser. **It is a demo, not a product.** All people, phone numbers, appointments and prices are made up; there is no backend, no real login and no real payment. Everything you do is saved only on your own device and can be reset at any time.
 
-> Live demo: `<LIVE_DEMO_URL>` (placeholder, filled in after hosting). Windows download: `<DOWNLOAD_URL>` (placeholder).
+> Live demo: <https://clinic-demo.khenov.com>. Windows download: [the latest release](https://github.com/Mohamed-reda-farag/khenov-demo-clinic/releases/latest).
 
 ## What you can try
 

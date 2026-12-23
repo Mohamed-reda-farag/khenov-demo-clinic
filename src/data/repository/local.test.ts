@@ -116,14 +116,14 @@ describe('patient quick add', () => {
   it('accepts Arabic-Indic digits, stores Latin digits and rejects duplicates', async () => {
     const created = await repos.patients.create({
       name: { ar: 'سلمى جمال', en: 'Salma Gamal' },
-      phone: '٠١٠٠٩٩٩٨٨٧٧',
+      phone: '٠١٤٠٠٠٠٨٨٧٧',
       age: null,
     });
-    expect(created).toMatchObject({ phone: '01009998877', age: null });
+    expect(created).toMatchObject({ phone: '01400008877', age: null });
     const duplicate = await failure(
       repos.patients.create({
         name: { ar: 'شخص تاني', en: 'Someone Else' },
-        phone: '01009998877',
+        phone: '01400008877',
         age: null,
       }),
     );

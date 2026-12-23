@@ -13,13 +13,13 @@ const patient = (id: string, ar: string, en: string, phone: string): Patient => 
 });
 
 const patients = [
-  patient('p1', 'إسلام نبيل', 'Islam Nabil', '01005550101'),
-  patient('p2', 'مليكة وائل', 'Malika Wael', '01005550202'),
-  patient('p3', 'مُحَمَّد عبد الله', 'Mohamed Abdallah', '01005550303'),
-  patient('p4', 'هبة الله شوقي', 'Hebatallah Shawky', '01005550404'),
-  patient('p5', 'موسى عيسى', 'Mousa Eissa', '01005550505'),
-  patient('p6', 'أحمد إسلام', 'Ahmed Islam', '01005550606'),
-  patient('p7', 'يـــاسين محمود', 'Yassin Mahmoud', '01005550707'),
+  patient('p1', 'إسلام نبيل', 'Islam Nabil', '01400000101'),
+  patient('p2', 'مليكة وائل', 'Malika Wael', '01400000202'),
+  patient('p3', 'مُحَمَّد عبد الله', 'Mohamed Abdallah', '01400000303'),
+  patient('p4', 'هبة الله شوقي', 'Hebatallah Shawky', '01400000404'),
+  patient('p5', 'موسى عيسى', 'Mousa Eissa', '01400000505'),
+  patient('p6', 'أحمد إسلام', 'Ahmed Islam', '01400000606'),
+  patient('p7', 'يـــاسين محمود', 'Yassin Mahmoud', '01400000707'),
 ];
 
 const doctor: Doctor = {
@@ -81,14 +81,14 @@ describe('Arabic normalization', () => {
   });
 
   it('converts Arabic-Indic digits for phone search', () => {
-    expect(names('٠١٠٠٥٥٥٠٢٠٢')).toEqual(['p2']);
+    expect(names('٠١٤٠٠٠٠٠٢٠٢')).toEqual(['p2']);
   });
 });
 
 describe('ranking and matching', () => {
   it('finds English names and phone fragments', () => {
     expect(names('wael')).toEqual(['p2']);
-    expect(names('5550303')).toEqual(['p3']);
+    expect(names('0000303')).toEqual(['p3']);
   });
 
   it('ranks a name that starts with the query above one that merely contains it', () => {

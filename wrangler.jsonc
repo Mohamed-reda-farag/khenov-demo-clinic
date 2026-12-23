@@ -1,0 +1,10 @@
+{
+  // The live demo (Cloudflare Worker, static files only). The address clinic-demo.khenov.com is attached in the dashboard.
+  // Deploy by hand, see docs/DEPLOY.md. A git push does not deploy.
+  "name": "khenov-clinic-demo",
+  "compatibility_date": "2026-11-19",
+  "assets": { "directory": "./dist" },
+  // The old workers.dev address stays off. Without these two lines a deploy turns it on again.
+  "workers_dev": false,
+  "preview_urls": false,
+}

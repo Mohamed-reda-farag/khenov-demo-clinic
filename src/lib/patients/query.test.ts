@@ -6,7 +6,7 @@ const now = new Date(2026, 10, 17, 12, 0);
 const patient = (id: string, ar: string, en: string, age: number | null): Patient => ({
   id,
   name: { ar, en },
-  phone: `0100555${id.padStart(4, '0')}`,
+  phone: `0140000${id.padStart(4, '0')}`,
   age,
 });
 const patients = [

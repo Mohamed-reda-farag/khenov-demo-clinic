@@ -2,7 +2,18 @@
 
 The web build is a plain static site (`dist/`): no server code, hash routing, and every path inside it is relative. It therefore works from the root of a host, from any sub-path, and from `file://`.
 
-## Recommended host: Cloudflare Pages (free), Direct Upload
+## The live demo today
+
+<https://clinic-demo.khenov.com> is a Cloudflare Worker with static files (`khenov-clinic-demo`, settings in `wrangler.jsonc`). A git push does not update it. By hand:
+
+```powershell
+npm run release:web
+npx wrangler deploy
+```
+
+`release:web` must end with `verify-dist OK`. It refuses a build that holds the portfolio pictures (`public/media`): move that folder out of the project first. Visitors who opened the demo before get the new data on their next visit (`SEED_VERSION`). The sections below describe the other way, Cloudflare Pages, which is not used.
+
+## Another host: Cloudflare Pages (free), Direct Upload
 
 Why: it serves the demo from the **root of its own address** (`https://<project>.pages.dev/`), static requests are free and unlimited on the free plan, it reads the `_headers` file in `dist/` (long cache for hashed files, noindex header), and it needs no build step on the host: we upload the folder we already built and verified. GitHub Pages is the fallback (free, but the address is a sub-path `https://<user>.github.io/<repo>/`, it cannot set headers, and the repository must be public on a free account).
 

@@ -1,5 +1,6 @@
 import { addDays } from 'date-fns';
 import { describe, expect, it } from 'vitest';
+import { DEMO_PHONE_PREFIX, isValidEgyptianMobile } from '@/lib/phone';
 import { findConflicts } from '@/lib/scheduling/conflicts';
 import { buildAppointments } from './appointments';
 import { doctors } from './doctors';
@@ -61,4 +62,17 @@ describe('seed no-shows', () => {
         expect(new Date(a.start).getTime()).toBeLessThan(startOfToday.getTime());
     },
   );
+});
+
+describe('seed phone numbers', () => {
+  it('belong to nobody (no mobile code in use), are all different, and pass the form when a demo patient is edited', () => {
+    const phones = patients.map((p) => p.phone);
+    expect(phones).toHaveLength(30);
+    expect(new Set(phones).size).toBe(30);
+    for (const phone of phones) {
+      expect(phone).toMatch(/^014\d{8}$/);
+      expect(phone.startsWith(DEMO_PHONE_PREFIX)).toBe(true);
+      expect(isValidEgyptianMobile(phone)).toBe(true);
+    }
+  });
 });
